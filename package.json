@@ -1,0 +1,80 @@
+{
+  "name": "autoshield",
+  "displayName": "Autoshield",
+  "description": "Safe autoformatter that blocks formatting when it would introduce too many changes.",
+  "version": "0.0.2",
+  "publisher": "autoshield",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:autoshield.statusMenu",
+    "onCommand:autoshield.overwrite",
+    "onCommand:autoshield.setDefault"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "autoshield.statusMenu",
+        "title": "Autoshield: open menu"
+      },
+      {
+        "command": "autoshield.overwrite",
+        "title": "Autoshield: format now, ignoring the safety threshold",
+        "icon": "$(pencil)"
+      },
+      {
+        "command": "autoshield.setDefault",
+        "title": "Autoshield: make autoshield the default formatter for this language",
+        "icon": "$(shield)"
+      }
+    ],
+    "configuration": {
+      "title": "Autoshield",
+      "properties": {
+        "autoshield.engine": {
+          "type": "string",
+          "enum": ["prettier", "biome"],
+          "default": "prettier",
+          "markdownDescription": "The formatting engine autoshield wraps. `prettier` is bundled and works out of the box; `biome` shells out to the workspace's `biome` binary (`node_modules/.bin/biome`) when available."
+        },
+        "autoshield.maxChangedLines": {
+          "type": "number",
+          "default": 50,
+          "minimum": 0,
+          "markdownDescription": "Block formatting when more than this many lines would change. Set to `0` to disable this check."
+        },
+        "autoshield.maxChangedRatio": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 1,
+          "markdownDescription": "Block formatting when the fraction of changed lines exceeds this value (0..1). Set to `0` to disable this check."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/diff": "7.0.2",
+    "@types/node": "^20.0.0",
+    "@types/prettier": "^3.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "diff": "^7.0.0",
+    "prettier": "^3.3.0"
+  }
+}
