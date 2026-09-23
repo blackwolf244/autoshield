@@ -5,6 +5,10 @@
   "version": "0.0.2",
   "publisher": "autoshield",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blackwolf244/autoshield.git"
+  },
   "engines": {
     "vscode": "^1.85.0"
   },

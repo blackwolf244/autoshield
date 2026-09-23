@@ -1,0 +1,13 @@
+# Runtime-only packaging: exclude source, tests, tooling, and build metadata.
+.vscode/**
+.github/**
+.git/**
+src/**
+test/**
+**/*.ts
+**/*.map
+tsconfig.json
+.gitignore
+CHANGELOG.md
+artifacts/
+*.vsix

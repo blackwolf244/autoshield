@@ -31,15 +31,15 @@ jobs:
         run: node test/diff.test.mjs
 
       - name: Package VSIX
-        # Trailing slash is required: without it vsce writes a file named
-        # "artifacts" instead of a directory, and the *.vsix glob matches nothing.
-        run: npx --yes @vscode/vsce package --out artifacts/
+        # No --out: writes default <name>-<version>.vsix to repo root
+        # (deterministic). Custom dirs must pre-exist or vsce fails ENOTDIR.
+        run: npx --yes @vscode/vsce package
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
         with:
           name: vsix
-          path: artifacts/*.vsix
+          path: autoshield-*.vsix
 
       - name: Read version
         id: pkg
@@ -48,6 +48,6 @@ jobs:
       - name: Create or update release
         uses: softprops/action-gh-release@v2
         with:
-          files: artifacts/*.vsix
+          files: autoshield-*.vsix
           tag_name: v${{ steps.pkg.outputs.version }}
           generate_release_notes: true
