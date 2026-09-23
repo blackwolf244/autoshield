@@ -31,7 +31,9 @@ jobs:
         run: node test/diff.test.mjs
 
       - name: Package VSIX
-        run: npx --yes @vscode/vsce package --out artifacts
+        # Trailing slash is required: without it vsce writes a file named
+        # "artifacts" instead of a directory, and the *.vsix glob matches nothing.
+        run: npx --yes @vscode/vsce package --out artifacts/
 
       - name: Upload VSIX artifact
         uses: actions/upload-artifact@v4
